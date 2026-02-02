@@ -60,7 +60,10 @@ class Play extends Phaser.Scene {
         // add pointer input
         this.input.on('pointerdown', (pointer) => {
             let shotDirection = pointer.y <= this.ball.y ? 1 : -1
-            this.ball.setVelocityX(Phaser.Math.Between(-this.SHOT_VELOCITY_X, this.SHOT_VELOCITY_X))
+
+            //Improved shot logic
+            this.ball.setVelocityX((this.ball.x - pointer.x))
+            console.log(Math.atan2((this.ball.y - pointer.y), (this.ball.x, pointer.x)))
             this.ball.body.setVelocityY(Phaser.Math.Between(this.SHOT_VELOCITY_Y_MIN, this.SHOT_VELOCITY_Y_MAX) * shotDirection)
         })
 
@@ -79,7 +82,6 @@ class Play extends Phaser.Scene {
 
         //ADD logic so the ball resets to the bottom on a successful "hole-in"
 
-        //Improve shot logic
 
         //Make one obstacle move left/right and bounce against the screen edges
     }
