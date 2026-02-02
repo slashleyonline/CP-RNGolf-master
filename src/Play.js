@@ -63,13 +63,14 @@ class Play extends Phaser.Scene {
 
             //Improved shot logic
             this.ball.setVelocityX((this.ball.x - pointer.x))
-            console.log(Math.atan2((this.ball.y - pointer.y), (this.ball.x, pointer.x)))
             this.ball.body.setVelocityY(Phaser.Math.Between(this.SHOT_VELOCITY_Y_MIN, this.SHOT_VELOCITY_Y_MAX) * shotDirection)
         })
 
         // cup/ball collision
         this.physics.add.collider(this.ball, this.cup, (ball, cup) => {
-            ball.destroy()
+            //ball reset
+            ball.x = width / 2
+            ball.y = height - height / 10
         })
 
         // ball/wall collision
@@ -85,7 +86,7 @@ class Play extends Phaser.Scene {
 
         //Make one obstacle move left/right and bounce against the screen edges
     }
-
+    
     update() {
 
     }
@@ -93,8 +94,8 @@ class Play extends Phaser.Scene {
 /*
 CODE CHALLENGE
 Try to implement at least 3/4 of the following features during the remainder of class (hint: each takes roughly 15 or fewer lines of code to implement):
-[ ] Add ball reset logic on successful shot
-[ ] Improve shot logic by making pointer’s relative x-position shoot the ball in correct x-direction
+[X] Add ball reset logic on successful shot
+[X] Improve shot logic by making pointer’s relative x-position shoot the ball in correct x-direction
 [ ] Make one obstacle move left/right and bounce against screen edges
 [ ] Create and display shot counter, score, and successful shot percentage
 */
