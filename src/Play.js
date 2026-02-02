@@ -47,6 +47,12 @@ class Play extends Phaser.Scene {
         wallB.setX(Phaser.Math.Between(0 + wallB.width /2, width - wallB.width / 2))
         wallB.body.setImmovable(true)
 
+        //wallB bounce
+        wallB.setBounce(1)
+        wallB.setVelocityX(500)
+        wallB.setCollideWorldBounds(true)
+
+
         this.walls = this.add.group( [wallA, wallB] )
 
         //thank you for the ctrl + D wisdom nathan altice the based god
